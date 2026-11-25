@@ -17,36 +17,38 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About AicyLink"
-        title="The company behind the apps"
-        text={`Founded in ${site.founded}, AicyLink builds and operates its own applications. We build our own integration platform so each new application can reuse the work that goes into accounts and payments.`}
+        title="A product company built for repeat launches"
+        text={`Founded in ${site.founded}, AicyLink builds, owns and operates consumer apps. We reuse the technology behind accounts and payments so each product team can focus on the experience it delivers.`}
       />
 
       <section id="company-model" className="py-16 sm:py-24">
         <Container className="company-model">
-          <SectionHeading eyebrow="Company model" title="How AicyLink works"
-            text="Investors back AicyLink as a company. We own the platform and the applications built on it. That lets us carry improvements in shared services from one product to the next as the portfolio grows." />
+          <SectionHeading eyebrow="Operating model" title="A shared platform for the apps we own"
+            text="AicyLink develops the platform and operates the portfolio. As we improve shared accounts and payments on one product, we can carry that work forward to the next." />
           <div className="company-tree">
             <div className="tree-root"><Logo /><span>Product company</span></div>
             <div className="tree-core"><strong>Shared platform</strong><span>Accounts and payments</span></div>
-            <ul className="tree-branches">
-              <li><Link href="/#products"><strong>Our applications</strong><span>Primary business · Web, iOS, Android</span></Link></li>
-              <li><Link href="/contact?topic=integrations"><strong>Client integrations</strong><span>Individually scoped projects</span></Link></li>
-            </ul>
+            <Link prefetch={false} href="/#products" className="tree-portfolio">
+              <strong>Owned product portfolio</strong>
+              <span>Web, iOS and Android release model</span>
+            </Link>
           </div>
         </Container>
       </section>
 
       <section className="border-t border-border py-16 sm:py-24">
         <Container>
-          <SectionHeading eyebrow="Where we focus" title="Two ways we put the platform to work" />
+          <SectionHeading eyebrow="Where we focus" title="Our products and integration projects" />
           <div className="mt-9 grid gap-5 sm:grid-cols-2">
             <article className="brand-card">
               <h3>Build and operate our own products</h3>
               <p>We take responsibility for a product from its first web release through ongoing development. We use what we learn on the web to decide what the mobile experience needs, then adapt it for iOS and Android.</p>
+              <Link prefetch={false} href="/#products" className="mt-4 inline-block text-sm font-semibold underline underline-offset-4">View the portfolio</Link>
             </article>
             <article className="brand-card">
               <h3>Help other teams with integrations</h3>
-              <p>When a company needs a specific part of that work, we can scope it as a standalone project. That could mean connecting a payment provider to an existing product or setting up account sign-in for a new one.</p>
+              <p>We also take on standalone projects for companies that need a specific integration, such as connecting a payment provider or setting up authentication.</p>
+              <Link prefetch={false} href="/contact?topic=integrations" className="mt-4 inline-block text-sm font-semibold underline underline-offset-4">Discuss an integration</Link>
             </article>
           </div>
         </Container>

@@ -24,10 +24,10 @@ export const site = {
   careersEmail: email,
   linkedin: "https://www.linkedin.com/company/aicylink",
   eyebrow: "Independent product company",
-  title: "The platform behind",
-  titleAccent: "our applications.",
+  title: "We build and run",
+  titleAccent: "our own consumer apps.",
   description:
-    "AicyLink builds and owns a portfolio of applications. Our shared technology takes each product from its first web release to iOS and Android.",
+    "AicyLink builds, owns and operates consumer apps. We launch on the web and adapt products for iOS and Android using shared account and payment technology.",
 };
 
 export type Product = {
@@ -111,7 +111,7 @@ export const audiences = [
     tag: "For investors",
     title: "Back a growing portfolio of apps.",
     text: "One studio, many products, one shared playbook for building and growing them. Let's talk.",
-    cta: { label: "Investor relations", href: "/contact?topic=investors" },
+    cta: { label: "Investor relations", href: "/investors" },
     color: "var(--ice-1)",
   },
   {
