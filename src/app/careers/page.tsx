@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { RoleList } from "@/components/careers";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
-import { Spotlight } from "@/components/motion/spotlight";
 import { Button, Container, PageHero, SectionHeading } from "@/components/ui";
 import { hiringSteps, perks, roles, site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -24,16 +22,16 @@ export default function CareersPage() {
       <section className="py-20 sm:py-28">
         <Container>
           <SectionHeading eyebrow="Why AicyLink" title="Built around great people." />
-          <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {perks.map((p) => (
-              <StaggerItem key={p.title}>
-                <Spotlight className="h-full rounded-2xl border border-border p-8">
-                  <h3 className="text-lg font-bold tracking-tight">{p.title}</h3>
+              <div key={p.title}>
+                <div className="h-full rounded-lg border border-border p-8">
+                  <h3 className="text-lg font-semibold tracking-tight">{p.title}</h3>
                   <p className="mt-2 text-muted">{p.text}</p>
-                </Spotlight>
-              </StaggerItem>
+                </div>
+              </div>
             ))}
-          </Stagger>
+          </div>
         </Container>
       </section>
 
@@ -44,35 +42,35 @@ export default function CareersPage() {
             title="Find your next role."
             text="Don't see a perfect match? We still want to hear from you."
           />
-          <Reveal from="right" delay={0.1}>
+          <div>
             <RoleList />
             {roles.length > 0 && (
               <p className="mt-6 text-sm text-muted">
                 Open application:{" "}
-                <a href={`mailto:${site.careersEmail}`} className="font-semibold text-foreground hover:text-ice-1">
+                <a href={`mailto:${site.careersEmail}`} className="font-semibold text-foreground hover:text-accent">
                   {site.careersEmail}
                 </a>
               </p>
             )}
-          </Reveal>
+          </div>
         </Container>
       </section>
 
       <section className="py-20 sm:py-28">
         <Container>
           <SectionHeading eyebrow="Hiring process" title="Simple, fast and respectful of your time." />
-          <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" stagger={0.12}>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {hiringSteps.map((s) => (
-              <StaggerItem key={s.step} from="left" className="border-t-2 border-ink pt-6">
-                <p className="font-mono text-sm font-semibold text-ice-1">{s.step}</p>
-                <h3 className="mt-3 text-lg font-bold tracking-tight">{s.title}</h3>
+              <div key={s.step} className="border-t-2 border-ink pt-6">
+                <p className="font-mono text-sm font-semibold text-accent">{s.step}</p>
+                <h3 className="mt-3 text-lg font-semibold tracking-tight">{s.title}</h3>
                 <p className="mt-2 text-sm text-muted">{s.text}</p>
-              </StaggerItem>
+              </div>
             ))}
-          </Stagger>
-          <Reveal className="mt-14">
+          </div>
+          <div className="mt-14">
             <Button href="/contact?topic=careers">Apply now</Button>
-          </Reveal>
+          </div>
         </Container>
       </section>
     </>

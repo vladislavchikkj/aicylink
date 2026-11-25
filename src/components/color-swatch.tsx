@@ -14,7 +14,7 @@ export function ColorSwatch({ name, value }: { name: string; value: string }) {
   };
 
   return (
-    <button onClick={copy} className="group w-full overflow-hidden rounded-2xl border border-border text-left">
+    <button onClick={copy} className="group w-full overflow-hidden rounded-lg border border-border text-left">
       <span className="block h-28 transition-transform duration-500 group-hover:scale-105" style={{ background: value }} />
       <span className="flex items-center justify-between bg-white p-4">
         <span className="text-sm font-semibold">{name}</span>

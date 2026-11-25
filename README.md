@@ -1,6 +1,6 @@
 # AicyLink
 
-Company website for AicyLink — Next.js 15, Tailwind CSS 4, Motion, Lenis, React Three Fiber.
+Company website for AicyLink, built with Next.js 15 and Tailwind CSS 4. The homepage is statically rendered. Interactive product previews use Motion.
 
 ## Develop
 
@@ -11,7 +11,7 @@ npm run dev
 
 ## Editing content
 
-All text, products, metrics, team, roles, news and partners live in
+Company details, products, team, roles, news and partners live in
 [`src/content/site.ts`](src/content/site.ts). Entries marked `DEMO` are placeholders —
 replace them with real data and set `site.demo` to `false`. While `demo` is `true`
 the site is hidden from search engines (`noindex` + `robots.txt` disallow).

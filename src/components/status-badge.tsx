@@ -12,19 +12,19 @@ const icons: Record<Status, React.ReactNode> = {
 const labels: Record<Status, string> = { flagship: "Flagship", beta: "Beta", next: "Next up", early: "Early access" };
 
 const styles: Record<Status, string> = {
-  flagship: "badge-flagship text-white",
-  beta: "border border-sky-200 bg-sky-50 text-sky-700",
-  next: "bg-gradient-to-r from-ice-3/15 to-ice-1/15 text-ice-3 ring-1 ring-inset ring-ice-3/25",
-  early: "border border-border bg-white text-muted",
+  flagship: "bg-ink text-white border border-white/25",
+  beta: "bg-surface text-ink border border-border",
+  next: "bg-background text-accent border border-border",
+  early: "bg-background text-muted border border-border",
 };
 
 /** Marketing label for a product's stage. */
 export function StatusBadge({ status, className = "" }: { status: Status; className?: string }) {
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center gap-1 overflow-hidden whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide ${styles[status]} ${className}`}
+      className={`relative inline-flex shrink-0 items-center gap-1 overflow-hidden whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold tracking-wide ${styles[status]} ${className}`}
     >
-      <svg viewBox="0 0 12 12" className={`size-2.5 ${status === "beta" ? "animate-pulse" : ""}`} aria-hidden>
+      <svg viewBox="0 0 12 12" className="size-3" aria-hidden>
         {icons[status]}
       </svg>
       {labels[status]}

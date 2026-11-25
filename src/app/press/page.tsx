@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ColorSwatch } from "@/components/color-swatch";
 import { LogoMark } from "@/components/logo";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { Container, PageHero, SectionHeading } from "@/components/ui";
-import { brandColors, news, site } from "@/content/site";
+import { brandColors } from "@/content/brand";
+import { news, site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -32,19 +32,19 @@ export default function PressPage() {
         <section className="py-20 sm:py-28">
           <Container>
             <SectionHeading eyebrow="Newsroom" title="Latest announcements." />
-            <Stagger className="mt-12 border-t border-border" stagger={0.1}>
+            <div className="mt-12 border-t border-border">
               {news.map((n) => (
-                <StaggerItem key={n.title} from="left">
+                <div key={n.title}>
                   <div className="group grid gap-2 border-b border-border py-8 sm:grid-cols-[200px_1fr_auto] sm:items-center sm:gap-8">
                     <time dateTime={n.date} className="font-mono text-sm text-subtle">
                       {dateFormat.format(new Date(n.date))}
                     </time>
-                    <h3 className="text-xl font-bold tracking-tight transition-colors group-hover:text-ice-1">{n.title}</h3>
+                    <h3 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-accent">{n.title}</h3>
                     <span className="font-mono text-xs uppercase tracking-widest text-subtle">{n.source}</span>
                   </div>
-                </StaggerItem>
+                </div>
               ))}
-            </Stagger>
+            </div>
           </Container>
         </section>
       )}
@@ -56,38 +56,37 @@ export default function PressPage() {
             title="Logos and colors."
             text="Please use our logo as provided. Don't stretch, recolor or add effects to it."
           />
-          <Stagger className="mt-12 grid gap-6 sm:grid-cols-2" stagger={0.12}>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {logos.map((l) => (
-              <StaggerItem key={l.file} from="scale">
-                <div className="overflow-hidden rounded-2xl border border-border">
+              <div key={l.file}>
+                <div className="overflow-hidden rounded-lg border border-border">
                   <div className={`flex h-56 items-center justify-center ${l.dark ? "bg-ink text-white" : "bg-white text-ink"}`}>
                     <LogoMark className="h-20 w-auto" />
                   </div>
                   <div className="flex items-center justify-between border-t border-border bg-white p-4">
                     <span className="text-sm font-semibold">{l.label}</span>
-                    <a href={l.file} download className="text-sm font-semibold text-ice-1 hover:underline">
-                      Download SVG ↓
+                    <a href={l.file} download className="text-sm font-semibold text-accent hover:underline">
+                      Download SVG
                     </a>
                   </div>
                 </div>
-              </StaggerItem>
+              </div>
             ))}
-          </Stagger>
+          </div>
 
-          <Stagger className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" stagger={0.06}>
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {brandColors.map((c) => (
-              <StaggerItem key={c.value}>
+              <div key={c.value}>
                 <ColorSwatch name={c.name} value={c.value} />
-              </StaggerItem>
+              </div>
             ))}
-          </Stagger>
+          </div>
 
-          <Reveal className="mt-12">
+          <div className="mt-12">
             <p className="text-muted">
-              Typeface: <span className="font-semibold text-foreground">Geist</span> and{" "}
-              <span className="font-mono font-semibold text-foreground">Geist Mono</span>.
+              Geist is our primary typeface. Monospace labels identify sections, releases and technical details.
             </p>
-          </Reveal>
+          </div>
         </Container>
       </section>
     </>

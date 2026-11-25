@@ -23,11 +23,11 @@ export const site = {
   pressEmail: email,
   careersEmail: email,
   linkedin: "https://www.linkedin.com/company/aicylink",
-  eyebrow: "AI product studio",
-  title: "AI apps for",
-  titleAccent: "everyday life.",
+  eyebrow: "Independent product company",
+  title: "The platform behind",
+  titleAccent: "our applications.",
   description:
-    "AicyLink is a product studio building simple, AI-powered apps that people use every day — for creating, feeling better and discovering more about themselves.",
+    "AicyLink builds and owns a portfolio of applications. Our shared technology takes each product from its first web release to iOS and Android.",
 };
 
 export type Product = {
@@ -155,8 +155,6 @@ export const values = [
   { title: "Earn trust daily", text: "Reliability, security and honesty are part of the product." },
 ];
 
-export const team = [{ name: "Vladislav Kosevich", role: "Founder" }];
-
 export type Partner = { name: string; logo: string; href?: string };
 
 export const partners: Partner[] = [];
@@ -185,16 +183,9 @@ export const news = [
   { date: "2026-01", source: "Product launch", title: "AicyLink launches Lummie, its first AI product" },
 ];
 
-export const brandColors = [
-  { name: "Ink", value: "#0A0A0A" },
-  { name: "Ice Blue", value: "#0EA5E9" },
-  { name: "Ice Cyan", value: "#06B6D4" },
-  { name: "Ice Violet", value: "#7C5CFF" },
-  { name: "Frost", value: "#F6F7F9" },
-];
-
 export const contactTopics = [
   { id: "investors", label: "Investment" },
+  { id: "integrations", label: "Integration project" },
   { id: "partnership", label: "Partnership" },
   { id: "product", label: "Product inquiry" },
   { id: "careers", label: "Careers" },

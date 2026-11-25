@@ -9,7 +9,7 @@ export function LogoMark({ className, sparkleClassName }: Props) {
   return (
     <svg viewBox="330 420 630 340" fill="currentColor" aria-hidden className={className}>
       <path d={MARK_PATH} />
-      <path d={SPARKLE_PATH} className={sparkleClassName} />
+      <path d={SPARKLE_PATH} className={`brand-spark ${sparkleClassName ?? ""}`} />
     </svg>
   );
 }
@@ -20,5 +20,19 @@ export function Logo({ className }: { className?: string }) {
       <LogoMark className="h-5 w-auto" />
       AicyLink
     </span>
+  );
+}
+
+// A line drawing of the original mark, stepped like the fins of the homepage sculpture.
+export function BrandRelief() {
+  return (
+    <svg viewBox="290 360 750 450" className="brand-relief" aria-hidden="true" fill="none">
+      <g stroke="currentColor" strokeWidth="1.8">
+        {Array.from({ length: 10 }, (_, index) => (
+          <path key={index} d={MARK_PATH} transform={`translate(${index * 5} ${index * -4})`} />
+        ))}
+      </g>
+      <path d={SPARKLE_PATH} transform="translate(45 -36)" fill="var(--copper)" />
+    </svg>
   );
 }

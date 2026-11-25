@@ -6,11 +6,11 @@ export function RoleList({ limit }: { limit?: number }) {
 
   if (!shown.length) {
     return (
-      <div className="rounded-2xl border border-dashed border-border bg-white p-8">
+      <div className="rounded-lg border border-dashed border-border bg-white p-8">
         <p className="font-semibold">We hire selectively as the portfolio grows.</p>
         <p className="mt-2 text-sm text-muted">
           Exceptional people can reach us anytime at{" "}
-          <a href={`mailto:${site.careersEmail}`} className="font-semibold text-foreground hover:text-ice-1">
+          <a href={`mailto:${site.careersEmail}`} className="font-semibold text-foreground hover:text-accent">
             {site.careersEmail}
           </a>
           .
@@ -20,7 +20,7 @@ export function RoleList({ limit }: { limit?: number }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-white">
+    <div className="overflow-hidden rounded-lg border border-border bg-white">
       {shown.map((role) => (
         <Link
           key={role.title}

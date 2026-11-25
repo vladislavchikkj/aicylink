@@ -8,8 +8,8 @@ export function LegalPage({ title, updated, intro, sections }: { title: string; 
       <PageHero eyebrow={`Legal · Last updated ${updated}`} title={title} text={intro} />
       <section className="py-16 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-[220px_1fr]">
-          <nav className="hidden lg:block">
-            <ol className="sticky top-24 space-y-2 text-sm text-muted">
+          <nav className="legal-index" aria-label="On this page">
+            <ol className="space-y-2 text-sm text-muted">
               {sections.map((s, i) => (
                 <li key={s.title}>
                   <a href={`#section-${i + 1}`} className="transition-colors hover:text-foreground">
@@ -22,7 +22,7 @@ export function LegalPage({ title, updated, intro, sections }: { title: string; 
           <div className="max-w-3xl space-y-12">
             {sections.map((s, i) => (
               <section key={s.title} id={`section-${i + 1}`} className="scroll-mt-24">
-                <h2 className="text-xl font-bold tracking-tight">
+                <h2 className="text-2xl font-semibold tracking-tight">
                   {i + 1}. {s.title}
                 </h2>
                 {s.body.map((p) => (

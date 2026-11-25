@@ -1,21 +1,23 @@
+import localFont from "next/font/local";
+import type { CSSProperties } from "react";
+import { brand } from "@/content/brand";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { CookieBanner } from "@/components/cookie-banner";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { MotionProviders } from "@/components/motion/providers";
 import { categories, site } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const geist = localFont({
+  src: "./fonts/geist-latin.woff2",
+  variable: "--font-geist",
+  weight: "100 900",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const palette = Object.fromEntries(
+  Object.entries(brand).map(([name, value]) => [`--${name}`, value]),
+) as CSSProperties;
 
 const defaultTitle = `${site.name} — ${site.title} ${site.titleAccent.replace(/\.$/, "")}`;
 
@@ -60,15 +62,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={geist.variable} style={palette}>
+      <body className="font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
-        <MotionProviders>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <CookieBanner />
-        </MotionProviders>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <Header />
+        <main id="main-content" tabIndex={-1}>{children}</main>
+        <Footer />
+        <CookieBanner />
       </body>
     </html>
   );
