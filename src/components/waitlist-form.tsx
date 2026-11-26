@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
+import Link from "@/components/navigation-link";
 import { useState } from "react";
 import { site, type AppId } from "@/content/site";
 import { EASE_OUT } from "./motion/reveal";

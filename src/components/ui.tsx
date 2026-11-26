@@ -1,5 +1,5 @@
 import { BrandRelief } from "./logo";
-import Link from "next/link";
+import Link from "@/components/navigation-link";
 
 export function Container({ children, className }: { children: React.ReactNode; className?: string }) {
   return <div className={`company-wrap ${className ?? ""}`}>{children}</div>;

@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { CookieBanner } from "@/components/cookie-banner";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { RouteTransitions } from "@/components/navigation-link";
 import { categories, site } from "@/content/site";
 import "./globals.css";
 
@@ -66,10 +67,12 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <Header />
-        <main id="main-content" tabIndex={-1}>{children}</main>
-        <Footer />
-        <CookieBanner />
+        <RouteTransitions>
+          <Header />
+          <main id="main-content" tabIndex={-1}>{children}</main>
+          <Footer />
+          <CookieBanner />
+        </RouteTransitions>
       </body>
     </html>
   );

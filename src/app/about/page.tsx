@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation-link";
 import { Logo } from "@/components/logo";
 import { Contact } from "@/components/contact";
 import { Container, PageHero, SectionHeading } from "@/components/ui";

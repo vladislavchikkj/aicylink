@@ -41,91 +41,104 @@ const steps = [
   },
 ];
 
+const desktopStory = "(min-width: 62rem) and (min-height: 42rem) and (prefers-reduced-motion: no-preference)";
+const readingPosition = 0.48;
+
 export function PlatformShowcase() {
   const story = useRef<HTMLOListElement>(null);
-  const choices = useRef<HTMLFieldSetElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const activeStep = steps[activeIndex];
 
   useEffect(() => {
     const list = story.current;
-    const controls = choices.current;
-    if (!list || !controls || !("IntersectionObserver" in window)) return;
+    if (!list) return;
 
-    const storySteps = list.querySelectorAll<HTMLElement>("[data-step-index]");
-    const desktopMotion = window.matchMedia(
-      "(min-width: 62rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)",
-    );
-    let observer: IntersectionObserver | undefined;
+    const rows = Array.from(list.children);
+    const media = window.matchMedia(desktopStory);
+    let frame = 0;
 
-    function updateObservation() {
-      observer?.disconnect();
-      if (!desktopMotion.matches) return;
+    function update() {
+      frame = 0;
+      if (!media.matches || !list) return;
 
-      // Use viewport height so the reading position stays consistent on wide screens.
-      const readingLine = Math.round(window.innerHeight * .44);
-      const nextObserver = new IntersectionObserver((entries) => {
-        if (controls?.contains(document.activeElement)) return;
-        const entry = entries.find((item) => item.isIntersecting);
-        if (entry) setActiveIndex(Number((entry.target as HTMLElement).dataset.stepIndex));
-      }, { rootMargin: `-${readingLine}px 0px -${window.innerHeight - readingLine - 1}px 0px` });
-
-      storySteps.forEach((step) => nextObserver.observe(step));
-      observer = nextObserver;
+      const line = window.innerHeight * readingPosition;
+      const bounds = list.getBoundingClientRect();
+      if (bounds.top > line) {
+        setActiveIndex(0);
+      } else if (bounds.bottom < line) {
+        setActiveIndex(rows.length - 1);
+      } else {
+        const next = rows.findIndex((row) => row.getBoundingClientRect().bottom > line);
+        if (next !== -1) setActiveIndex(next);
+      }
     }
 
-    updateObservation();
-    desktopMotion.addEventListener("change", updateObservation);
-    window.addEventListener("resize", updateObservation);
+    function scheduleUpdate() {
+      if (!frame && media.matches) frame = window.requestAnimationFrame(update);
+    }
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    media.addEventListener("change", scheduleUpdate);
     return () => {
-      observer?.disconnect();
-      desktopMotion.removeEventListener("change", updateObservation);
-      window.removeEventListener("resize", updateObservation);
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      media.removeEventListener("change", scheduleUpdate);
     };
   }, []);
+
+  function selectStep(index: number) {
+    const row = story.current?.children[index];
+    if (row && window.matchMedia(desktopStory).matches) {
+      const top = row.getBoundingClientRect().top + window.scrollY - window.innerHeight * readingPosition;
+      window.scrollTo({ top: top + 4, behavior: "smooth" });
+    } else {
+      setActiveIndex(index);
+    }
+  }
 
   return (
     <div className="lifecycle">
       <div className="lifecycle-panel">
-        <fieldset className="lifecycle-choices" ref={choices}>
-          <legend>Product lifecycle</legend>
-          <div className="lifecycle-options">
-            {steps.map((step, index) => (
-              <label key={step.id} data-passed={index < activeIndex || undefined}>
-                <input
-                  type="radio"
-                  name="product-stage"
-                  value={step.id}
-                  checked={index === activeIndex}
-                  onChange={() => setActiveIndex(index)}
-                  aria-controls={`stage-${step.id}`}
-                />
-                <span className="lifecycle-option">
-                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                  {step.name}
-                </span>
-              </label>
-            ))}
+        <div className="lifecycle-visual" data-phase={Math.floor(activeIndex / 2)} aria-hidden="true">
+          <picture>
+            <source media="(max-width: 640px)" srcSet="/platform/release-studio-small.webp" />
+            <img src="/platform/release-studio.webp" width="1280" height="720" loading="lazy" alt="" />
+          </picture>
+          <div className="lifecycle-caption" key={activeStep.id}>
+            <span>{activeStep.name}</span>
+            <p>{activeStep.outcome}</p>
           </div>
-        </fieldset>
-        <div className="lifecycle-notes">
+        </div>
+        <div className="lifecycle-choices" role="group" aria-label="Product lifecycle stages">
           {steps.map((step, index) => (
-            <div className="lifecycle-note" id={`stage-${step.id}`} key={step.id} data-active={index === activeIndex || undefined}>
+            <button
+              key={step.id}
+              type="button"
+              className="lifecycle-option"
+              data-passed={index < activeIndex || undefined}
+              aria-pressed={index === activeIndex}
+              aria-controls={`stage-${step.id}`}
+              onClick={() => selectStep(index)}
+            >
+              {step.name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ol className="lifecycle-story" ref={story} aria-label="Stages of the product lifecycle">
+        {steps.map((step, index) => (
+          <li id={`stage-${step.id}`} key={step.id} aria-current={index === activeIndex ? "step" : undefined}>
+            <div className="lifecycle-note">
+              <p className="lifecycle-note-label">{step.name}</p>
               <h3>{step.title}</h3>
               <p>{step.detail}</p>
               <dl className="lifecycle-checkpoint">
                 <dt>Decision</dt>
                 <dd>{step.checkpoint}</dd>
               </dl>
-            </div>
-          ))}
-        </div>
-      </div>
-      <ol className="lifecycle-story" ref={story} aria-label="Stages of the product lifecycle">
-        {steps.map((step, index) => (
-          <li key={step.id} data-step-index={index} aria-current={index === activeIndex ? "step" : undefined}>
-            <div>
-              <h3>{step.name}</h3>
-              <p>{step.outcome}</p>
             </div>
           </li>
         ))}

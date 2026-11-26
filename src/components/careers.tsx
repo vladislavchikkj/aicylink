@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation-link";
 import { roles, site } from "@/content/site";
 
 export function RoleList({ limit }: { limit?: number }) {

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation-link";
 import { appHref } from "@/content/apps";
 import { categories, companyLinks, legalLinks, site } from "@/content/site";
 import { LogoMark } from "./logo";
@@ -59,7 +59,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <Link prefetch={false} href="/" aria-label="AicyLink home" className="footer-wordmark">
+        <Link scrollHome prefetch={false} href="/" aria-label="AicyLink home" className="footer-wordmark">
           <span aria-hidden="true">AicyLink</span>
           <LogoMark className="footer-mark" />
         </Link>

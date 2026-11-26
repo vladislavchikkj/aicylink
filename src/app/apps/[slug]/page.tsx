@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation-link";
 import { notFound } from "next/navigation";
 import { AppIcon } from "@/components/app-icon";
 import { AppScreen, LummieWindow, Phone } from "@/components/app-screens";
